@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: runnerase
-  version: "1.1.0"
+  version: 2.0.0
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/runnerase-${{ version }}.tar.gz
-  sha256: ff95b9f19874adf28b24e6e2d086d78027888ece86d84e1dc5e67af8dcbe8cbc
+  sha256: 9890093790c4dc939661f5f7e0c368cda63e742806aa3d1b481c9a69169b2e66
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -25,10 +25,14 @@ requirements:
     - pip
   run:
     - python >=${{ python_min }}
-    - numpy >=1.17.0
     - ase
-    - scikit-learn >=1.2.0
-
+    - runnerase-prediction
+    - runnerase-core
+    - runnerase-workflows
+    - runnerase-training
+    - slurm-submit
+    - runnerase-feature-calculation
+    - runner-interface
 tests:
   - python:
       imports:
